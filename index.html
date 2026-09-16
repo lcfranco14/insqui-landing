@@ -1,0 +1,554 @@
+<title>Expediente INSQUI</title>
+<meta name="description" content="Landing page de INSQUI: obligación legal en Colombia, respaldo de ingenieros químicos, requisitos de información, confidencialidad, filtro de aplicabilidad y los 4 formatos oficiales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    --bg:#F1F4EE; --surface:#FFFFFF; --surface-2:#E9EEE4;
+    --ink:#152420; --muted:#4E5E56; --line:#D6DECF;
+    --primary:#0B5E56; --primary-ink:#083F3A; --primary-tint:#DCEEEA;
+    --accent:#D97F1E; --accent-ink:#3A2308; --accent-tint:#FBE9D2;
+    --ok:#1E7A4C; --ok-tint:#DFF1E5;
+    --no:#B23A3A; --no-tint:#F7E1E1;
+    --pending:#B4791A; --pending-tint:#FBEAD0;
+    --shadow: 0 1px 2px rgba(20,30,25,.06), 0 8px 24px -12px rgba(20,30,25,.18);
+    --radius: 14px;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --bg:#0E1512; --surface:#16211C; --surface-2:#1C2822;
+      --ink:#E7EEE8; --muted:#9DB0A6; --line:#2B3A33;
+      --primary:#57D2BF; --primary-ink:#DCEEEA; --primary-tint:#173430;
+      --accent:#F2A93B; --accent-ink:#3A2308; --accent-tint:#332409;
+      --ok:#5FCB8D; --ok-tint:#123321;
+      --no:#E58080; --no-tint:#3A1616;
+      --pending:#F2C063; --pending-tint:#332409;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E1512; --surface:#16211C; --surface-2:#1C2822;
+    --ink:#E7EEE8; --muted:#9DB0A6; --line:#2B3A33;
+    --primary:#57D2BF; --primary-ink:#DCEEEA; --primary-tint:#173430;
+    --accent:#F2A93B; --accent-ink:#3A2308; --accent-tint:#332409;
+    --ok:#5FCB8D; --ok-tint:#123321;
+    --no:#E58080; --no-tint:#3A1616;
+    --pending:#F2C063; --pending-tint:#332409;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -14px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    padding-inline:20px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1040px; margin-inline:auto; }
+  h1,h2,h3{ font-family:"IBM Plex Serif", Georgia, serif; font-weight:600; text-wrap:balance; margin:0; }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-variant-numeric:tabular-nums; }
+  a{ color:inherit; }
+  p{ line-height:1.62; color:var(--muted); margin:0; }
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--primary); font-weight:600;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1040px; margin-inline:auto; display:flex; align-items:center;
+    justify-content:space-between; padding-block:14px; gap:12px;
+  }
+  .wordmark{ display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:.01em; }
+  .wordmark .mark{
+    width:30px; height:30px; border-radius:8px; background:var(--primary);
+    color:var(--surface); display:grid; place-items:center; font-family:"IBM Plex Mono",monospace;
+    font-weight:700; font-size:.8rem; flex:none;
+  }
+  .topnav{ display:flex; gap:20px; font-size:.86rem; color:var(--muted); }
+  .topnav a{ text-decoration:none; }
+  .topnav a:hover{ color:var(--primary); }
+  @media (max-width:640px){ .topnav{ display:none; } }
+
+  /* ---------- notice / hero ---------- */
+  .notice{
+    margin-top:28px; border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--surface); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .notice-stamp{
+    background:var(--primary-tint); color:var(--primary-ink);
+    padding:9px 20px; font-family:"IBM Plex Mono",monospace; font-size:.74rem;
+    letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .notice-body{ padding:32px clamp(20px,4vw,40px) 36px; display:grid; grid-template-columns:auto 1fr; gap:32px; align-items:center; }
+  @media (max-width:720px){ .notice-body{ grid-template-columns:1fr; } }
+  .countdown{ text-align:center; }
+  .countdown .num{
+    font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:clamp(3.2rem,9vw,4.6rem);
+    line-height:1; color:var(--accent-ink); background:var(--accent-tint);
+    border-radius:12px; padding:14px 22px; display:inline-block; min-width:2.2ch;
+  }
+  .countdown .cap{ margin-top:10px; font-size:.8rem; color:var(--muted); max-width:16ch; margin-inline:auto; }
+  .notice-copy h1{ font-size:clamp(1.5rem,3.4vw,2.15rem); }
+  .notice-copy p{ margin-top:12px; max-width:56ch; }
+  .cta-row{ display:flex; gap:12px; margin-top:20px; flex-wrap:wrap; }
+  .btn{
+    font:inherit; font-weight:600; font-size:.92rem; border-radius:10px; border:1px solid transparent;
+    padding:12px 18px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--accent); color:var(--accent-ink); }
+  .btn-primary:hover{ filter:brightness(1.05); }
+  .btn-ghost{ background:transparent; border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--primary); color:var(--primary); }
+
+  /* ---------- trust strip ---------- */
+  .trustbar{
+    margin-top:16px; display:flex; align-items:center; gap:12px; padding:14px 20px;
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface-2);
+  }
+  .trustbar .icon{
+    flex:none; width:34px; height:34px; border-radius:9px; background:var(--primary-tint);
+    color:var(--primary-ink); display:grid; place-items:center; font-family:"IBM Plex Serif",serif;
+    font-weight:700; font-size:.95rem;
+  }
+  .trustbar p{ color:var(--ink); font-size:.88rem; }
+  .trustbar strong{ color:var(--primary-ink); }
+
+  /* ---------- generic section ---------- */
+  section{ margin-top:64px; }
+  .section-head{ max-width:62ch; }
+  .section-head h2{ font-size:clamp(1.3rem,2.6vw,1.7rem); margin-top:6px; }
+  .section-head p{ margin-top:10px; }
+
+  .facts{
+    margin-top:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  @media (max-width:820px){ .facts{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .facts{ grid-template-columns:1fr; } }
+  .fact{ background:var(--surface); padding:20px; }
+  .fact .v{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:1.3rem; color:var(--primary); line-height:1.2; }
+  .fact .l{ margin-top:6px; font-size:.82rem; color:var(--muted); }
+
+  /* ---------- requisitos (qué información necesitamos) ---------- */
+  .requisitos{ margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:720px){ .requisitos{ grid-template-columns:1fr; } }
+  .requisito{
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    background:var(--surface); box-shadow:var(--shadow);
+  }
+  .requisito .badge{
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.08em; padding:4px 10px; border-radius:999px; font-weight:600;
+    background:var(--primary-tint); color:var(--primary-ink); display:inline-block;
+  }
+  .requisito h3{ font-size:1.05rem; margin-top:12px; }
+  .requisito ul{ margin:14px 0 0; padding-left:20px; }
+  .requisito li{ color:var(--muted); font-size:.9rem; line-height:1.55; margin-top:8px; }
+  .requisito li strong{ color:var(--ink); }
+  .requisitos-note{
+    margin-top:16px; font-size:.84rem; color:var(--muted); padding:14px 16px;
+    border:1px dashed var(--line); border-radius:10px;
+  }
+
+  /* ---------- confidencialidad ---------- */
+  .confid-card{
+    margin-top:26px; border:1px solid var(--primary); border-radius:var(--radius);
+    background:var(--primary-tint); padding:clamp(20px,4vw,30px); display:grid;
+    grid-template-columns:auto 1fr; gap:20px; align-items:start;
+  }
+  @media (max-width:640px){ .confid-card{ grid-template-columns:1fr; } }
+  .confid-card .icon{
+    width:44px; height:44px; border-radius:11px; background:var(--surface); color:var(--primary-ink);
+    display:grid; place-items:center; font-size:1.3rem; flex:none;
+  }
+  .confid-card h3{ color:var(--primary-ink); font-size:1.1rem; }
+  .confid-card p{ color:var(--primary-ink); opacity:.92; margin-top:10px; }
+  .confid-card ul{ margin:12px 0 0; padding-left:20px; color:var(--primary-ink); opacity:.92; }
+  .confid-card li{ margin-top:6px; font-size:.9rem; }
+
+  /* ---------- filtro / registry table ---------- */
+  .registry{
+    margin-top:26px; border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--surface); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .registry-head{
+    display:grid; grid-template-columns:1.2fr 1.3fr .9fr; gap:14px; padding:12px 20px;
+    background:var(--surface-2); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted); font-family:"IBM Plex Mono",monospace;
+  }
+  .registry-row{
+    display:grid; grid-template-columns:1.2fr 1.3fr .9fr; gap:14px; padding:14px 20px;
+    border-top:1px solid var(--line); align-items:center; font-size:.9rem;
+  }
+  .registry-row .cas{ color:var(--muted); font-family:"IBM Plex Mono",monospace; font-size:.82rem; }
+  @media (max-width:640px){
+    .registry-head{ display:none; }
+    .registry-row{ grid-template-columns:1fr; gap:6px; padding:16px 18px; }
+  }
+  .tag{
+    justify-self:start; font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600;
+    padding:4px 10px; border-radius:999px; letter-spacing:.02em;
+  }
+  .tag-ok{ background:var(--ok-tint); color:var(--ok); }
+  .tag-no{ background:var(--no-tint); color:var(--no); }
+  .tag-pending{ background:var(--pending-tint); color:var(--pending); }
+  .registry-note{ padding:14px 20px; font-size:.82rem; border-top:1px solid var(--line); color:var(--muted); background:var(--surface-2); }
+
+  /* ---------- formatos ---------- */
+  .formatos{ margin-top:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:820px){ .formatos{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .formatos{ grid-template-columns:1fr; } }
+  .formato{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);
+    padding:18px; box-shadow:var(--shadow);
+  }
+  .formato .idx{ font-family:"IBM Plex Mono",monospace; color:var(--primary); font-size:.78rem; font-weight:600; }
+  .formato h3{ font-size:1rem; margin-top:8px; }
+  .formato p{ margin-top:8px; font-size:.86rem; }
+
+  /* ---------- rutas / CTA cards ---------- */
+  .rutas{ margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:720px){ .rutas{ grid-template-columns:1fr; } }
+  .ruta{
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    background:var(--surface); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px;
+  }
+  .ruta.urgente{ border-color:var(--accent); }
+  .ruta .badge{
+    align-self:flex-start; font-family:"IBM Plex Mono",monospace; font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.08em; padding:4px 10px; border-radius:999px; font-weight:600;
+  }
+  .ruta.urgente .badge{ background:var(--accent-tint); color:var(--accent-ink); }
+  .ruta.anual .badge{ background:var(--primary-tint); color:var(--primary-ink); }
+  .ruta h3{ font-size:1.15rem; }
+
+  /* ---------- form ---------- */
+  .formcard{
+    margin-top:26px; border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--surface); box-shadow:var(--shadow); padding:clamp(20px,4vw,34px);
+  }
+  .field{ display:flex; flex-direction:column; gap:6px; margin-top:16px; }
+  .field label{ font-size:.82rem; font-weight:600; }
+  .field input, .field select{
+    font:inherit; padding:11px 12px; border-radius:9px; border:1px solid var(--line);
+    background:var(--bg); color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .btn:focus-visible{
+    outline:2px solid var(--primary); outline-offset:2px;
+  }
+  .radios{ display:flex; gap:10px; flex-wrap:wrap; }
+  .radio-opt{
+    border:1px solid var(--line); border-radius:9px; padding:10px 14px; font-size:.86rem;
+    cursor:pointer; display:flex; align-items:center; gap:8px;
+  }
+  .radio-opt input{ accent-color:var(--primary); }
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+  @media (max-width:560px){ .form-grid{ grid-template-columns:1fr; } }
+  .form-actions{ margin-top:22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .form-fineprint{ font-size:.78rem; color:var(--muted); }
+  .confirm{
+    display:none; margin-top:18px; padding:16px 18px; border-radius:10px;
+    background:var(--ok-tint); color:var(--ok); font-size:.9rem;
+  }
+  .confirm.show{ display:block; }
+  .confirm.error{ background:var(--no-tint); color:var(--no); }
+  .confirm strong{ display:block; margin-bottom:4px; font-family:"IBM Plex Serif",serif; }
+  .btn[disabled]{ opacity:.65; cursor:not-allowed; }
+
+  footer{
+    margin-top:70px; padding-block:34px; border-top:1px solid var(--line);
+    display:flex; flex-direction:column; gap:10px; font-size:.82rem; color:var(--muted);
+    padding-bottom:calc(34px + env(safe-area-inset-bottom,0px));
+  }
+  footer .crosslink{
+    padding:14px 16px; border:1px dashed var(--line); border-radius:10px; background:var(--surface-2);
+  }
+</style>
+
+<div class="wrap">
+  <div class="topbar" style="margin-inline:-20px;">
+    <div class="topbar-inner" style="padding-inline:20px;">
+      <div class="wordmark"><span class="mark">IQ</span> Cumplimiento químico · INSQUI</div>
+      <nav class="topnav">
+        <a href="#quien">Quién reporta</a>
+        <a href="#requisitos">Qué necesitamos</a>
+        <a href="#confidencialidad">Confidencialidad</a>
+        <a href="#filtro">Filtro</a>
+        <a href="#formatos">Los 4 formatos</a>
+        <a href="#empezar">Empezar</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="notice">
+    <div class="notice-stamp">
+      <span>Decreto 1630 de 2021 · Inventario Nacional de Sustancias Químicas de Uso Industrial</span>
+      <span id="stamp-date"></span>
+    </div>
+    <div class="notice-body">
+      <div class="countdown">
+        <div class="num mono" id="dias">—</div>
+        <div class="cap" id="dias-cap">días para el plazo anual de INSQUI</div>
+      </div>
+      <div class="notice-copy">
+        <span class="eyebrow">Obligación legal en Colombia</span>
+        <h1>Tu reporte en INSQUI, con verificación experta en el punto donde más se equivocan las empresas.</h1>
+        <p>Si tu empresa importa o fabrica sustancias químicas de uso industrial en Colombia —incluidas las que forman parte de una mezcla, como un detergente o un producto de limpieza— tienes una obligación legal ante el Estado colombiano: reportar al Inventario Nacional de Sustancias Químicas de Uso Industrial (INSQUI). Es una obligación creada por el Decreto 1630 de 2021, liderada ambientalmente por el <strong>Ministerio de Ambiente y Desarrollo Sostenible</strong> y administrada operativamente por el <strong>Ministerio de Comercio, Industria y Turismo</strong> (MinCIT), que opera la plataforma donde se radica el reporte.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#empezar" data-ruta="urgente">Necesito reportar ya</a>
+          <a class="btn btn-ghost" href="#empezar" data-ruta="anual">Quiero dejarlo resuelto cada año</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trustbar">
+    <span class="icon">IQ</span>
+    <p>Cada expediente lo construye y revisa un equipo con <strong>ingenieros químicos con experiencia en gestión de sustancias químicas y cumplimiento SGA/INSQUI</strong> — el filtro de aplicabilidad y la clasificación de peligro nunca los decide un sistema automático sin supervisión profesional.</p>
+  </div>
+
+  <section id="quien">
+    <div class="section-head">
+      <span class="eyebrow">01 · Marco</span>
+      <h2>¿Qué es INSQUI y quién debe reportar?</h2>
+      <p>INSQUI es la base de datos oficial que asocia cada sustancia química de uso industrial con las cantidades importadas o fabricadas, sus usos identificados y su peligrosidad. La obligación aplica a quien importe o fabrique una sustancia —sola o dentro de una mezcla— por encima del umbral anual. No hace falta pertenecer "a la industria química" en el sentido estricto: si tu producto terminado contiene sustancias de este tipo, la obligación puede aplicarte a ti. Es una obligación del Estado colombiano, no un trámite privado ni opcional: el incumplimiento queda sujeto a inspección, vigilancia y control del sector correspondiente (ambiental, sanitario, laboral o comercial, según el caso).</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v mono">100 kg/año</div><div class="l">Umbral que activa la obligación de reportar cada sustancia</div></div>
+      <div class="fact"><div class="v mono">30 sept</div><div class="l">Fecha límite anual, sobre el año fiscal anterior</div></div>
+      <div class="fact"><div class="v mono">4</div><div class="l">Formatos oficiales que hay que diligenciar por sustancia</div></div>
+      <div class="fact"><div class="v" style="font-size:1.02rem;">MinAmbiente + MinCIT</div><div class="l">Los dos ministerios que lideran y administran esta obligación en Colombia</div></div>
+    </div>
+  </section>
+
+  <section id="requisitos">
+    <div class="section-head">
+      <span class="eyebrow">02 · Antes de empezar</span>
+      <h2>Qué información necesitamos de tu empresa</h2>
+      <p>La información varía según tu rol frente a cada sustancia. No hace falta tenerlo todo listo desde el primer contacto — esto es lo que finalmente necesitamos para construir tu expediente.</p>
+    </div>
+    <div class="requisitos">
+      <div class="requisito">
+        <span class="badge">Si importas</span>
+        <h3>Materia prima o producto terminado importado</h3>
+        <ul>
+          <li><strong>Ficha de Datos de Seguridad (FDS)</strong> de cada materia prima importada (la que te entrega tu proveedor).</li>
+          <li><strong>Cantidad total importada</strong> en el año que se reporta (por ejemplo, 2025), por cada materia prima o producto.</li>
+        </ul>
+      </div>
+      <div class="requisito">
+        <span class="badge">Si fabricas</span>
+        <h3>Materia prima fabricada por tu empresa</h3>
+        <ul>
+          <li><strong>Ficha de Datos de Seguridad (FDS) del producto terminado</strong> que fabricas con esa materia prima.</li>
+          <li><strong>Cantidad total fabricada</strong> en el año que se reporta, por cada materia prima.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="requisitos-note">Si tu empresa importa unas sustancias y fabrica otras, no hay problema: cada materia prima sigue su propia ruta (importada o fabricada) dentro del mismo expediente — se resuelve caso por caso, sustancia por sustancia.</div>
+  </section>
+
+  <section id="confidencialidad">
+    <div class="confid-card">
+      <span class="icon">🔒</span>
+      <div>
+        <h3>Confidencialidad de tu información</h3>
+        <p>Las fichas de seguridad, las cantidades importadas o fabricadas y la composición de tus materias primas son información comercialmente sensible. La tratamos como tal:</p>
+        <ul>
+          <li>Firmamos un <strong>acuerdo de confidencialidad</strong> antes de recibir o procesar cualquier dato de tu empresa.</li>
+          <li>Tu información nunca se comparte con terceros ni se usa como caso de referencia o contenido de mercado sin tu autorización explícita.</li>
+          <li>El acceso a tus datos se limita al equipo técnico y profesional que construye y valida tu expediente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="filtro">
+    <div class="section-head">
+      <span class="eyebrow">03 · Diferenciador</span>
+      <h2>No todas tus sustancias tienen que reportarse</h2>
+      <p>El decreto excluye del inventario a varias categorías de sustancias —por ejemplo, sustancias de composición variable, artículos manufacturados, hidratos, impurezas o sustancias en tránsito aduanero. Antes de caracterizar cada materia prima a fondo, aplicamos primero un filtro de aplicabilidad: te decimos cuáles sustancias entran al reporte, cuáles quedan fuera, y cuáles requieren la confirmación puntual de un profesional antes de decidir. Así se ve el resultado de ese filtro (ejemplo ilustrativo, no datos de un cliente real):</p>
+    </div>
+    <div class="registry">
+      <div class="registry-head"><span>Tipo de sustancia (ejemplo)</span><span>Por qué</span><span>Resultado</span></div>
+      <div class="registry-row">
+        <div>Un solvente o tensoactivo típico de un producto de limpieza</div>
+        <div>No encaja en ninguna causal de exclusión del decreto</div>
+        <div><span class="tag tag-ok">Aplica — se reporta</span></div>
+      </div>
+      <div class="registry-row">
+        <div>Un hidrato o ion hidratado</div>
+        <div>El decreto lo excluye explícitamente, por definición legal</div>
+        <div><span class="tag tag-no">Excluida</span></div>
+      </div>
+      <div class="registry-row">
+        <div>Una materia prima con posible registro sanitario propio</div>
+        <div>Podría tener "regulación específica" (por ejemplo, ante el ICA o el INVIMA)</div>
+        <div><span class="tag tag-pending">Confirmación profesional</span></div>
+      </div>
+      <div class="registry-note">Ninguna sustancia se descarta ni se incluye sin dejar registrada la justificación exacta — y ninguna decisión sobre la categoría de "regulación específica" se toma sin la confirmación de un profesional.</div>
+    </div>
+  </section>
+
+  <section id="formatos">
+    <div class="section-head">
+      <span class="eyebrow">04 · Entregable</span>
+      <h2>Los 4 formatos, diligenciados y con justificación</h2>
+      <p>El resultado final es siempre el mismo: los 4 formatos oficiales de la plataforma, completos y trazables, listos para que un profesional los revise antes de radicar.</p>
+    </div>
+    <div class="formatos">
+      <div class="formato"><div class="idx">01</div><h3>Sustancias</h3><p>Identificación única de cada sustancia: tipo, CAS, nombre IUPAC, fórmula y peso molecular.</p></div>
+      <div class="formato"><div class="idx">02</div><h3>Clasificación</h3><p>Peligrosidad intrínseca según el SGA, transcrita y verificada desde la ficha de seguridad de cada sustancia.</p></div>
+      <div class="formato"><div class="idx">03</div><h3>Producción</h3><p>Cantidad importada o fabricada en el año, incluido el cálculo para sustancias presentes en una mezcla.</p></div>
+      <div class="formato"><div class="idx">04</div><h3>Usos</h3><p>Usos identificados, con su codificación CIIU y CPC correspondiente.</p></div>
+    </div>
+  </section>
+
+  <section id="empezar">
+    <div class="section-head">
+      <span class="eyebrow">05 · Empezar</span>
+      <h2>Dos rutas, según tu momento</h2>
+      <p>Cuéntanos en qué punto estás y te contactamos con el siguiente paso.</p>
+    </div>
+    <div class="rutas">
+      <div class="ruta urgente">
+        <span class="badge">Plazo urgente</span>
+        <h3>Necesito reportar ya</h3>
+        <p>Para empresas que aún no han reportado un período vencido o próximo a vencer (el más inmediato: el año 2025, con plazo el 30 de septiembre). Procesamiento prioritario.</p>
+      </div>
+      <div class="ruta anual">
+        <span class="badge">Recurrente</span>
+        <h3>Quiero dejarlo resuelto cada año</h3>
+        <p>Para empresas que quieren cubrir todo su portafolio de sustancias de forma recurrente: caracterización, diligenciamiento, validación profesional y vigilancia de nuevas sustancias durante el año.</p>
+      </div>
+    </div>
+
+    <form class="formcard" id="lead-form" action="https://formspree.io/f/xdekonqk" method="POST">
+      <input type="hidden" name="_subject" value="Nuevo lead — Landing INSQUI">
+      <span class="eyebrow">Formulario de calificación</span>
+      <h2 style="margin-top:8px; font-size:1.2rem;">Cuéntanos de tu caso</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="empresa">Empresa</label>
+          <input id="empresa" name="empresa" type="text" placeholder="Razón social" required>
+        </div>
+        <div class="field">
+          <label for="correo">Correo de contacto</label>
+          <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" required>
+        </div>
+        <div class="field">
+          <label for="sustancias">Número aproximado de sustancias</label>
+          <select id="sustancias" name="sustancias">
+            <option>1 a 5</option>
+            <option>6 a 15</option>
+            <option>16 a 40</option>
+            <option>Más de 40</option>
+            <option>No lo sé aún</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="previo">¿Ya tienes un reporte previo en INSQUI?</label>
+          <select id="previo" name="previo">
+            <option>Sí, de un período anterior</option>
+            <option>No, sería el primero</option>
+            <option>No lo sé aún</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Urgencia</label>
+        <div class="radios">
+          <label class="radio-opt"><input type="radio" name="urgencia" value="urgente" checked> Tengo un plazo vencido o próximo (tier urgencia)</label>
+          <label class="radio-opt"><input type="radio" name="urgencia" value="anual"> Estoy preparando el ciclo del próximo año</label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Enviar y calificar mi caso</button>
+        <span class="form-fineprint">No reemplaza la validación profesional obligatoria antes de cualquier cargue a la plataforma.</span>
+      </div>
+      <div class="confirm" id="confirm-box"></div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="crosslink">¿Ya tienes tu Ficha de Datos de Seguridad (FDS) al día? El reporte en INSQUI y la FDS son dos obligaciones del mismo Decreto 1630 de 2021, exigidas al mismo sujeto — conoce también el servicio de FDS/SGA. <em>(Enlace pendiente de publicar junto con el dominio propio del sitio.)</em></div>
+    <div>La determinación de qué sustancias aplican, y la validación final de los 4 formatos, siempre pasa por un profesional responsable antes de cualquier cargue a la plataforma oficial — este sitio no sustituye ese criterio.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  try {
+    var today = new Date();
+    var year = today.getFullYear();
+    var deadline = new Date(year, 8, 30); // 30 de septiembre, mes 8 = septiembre
+    if (today > deadline) { deadline = new Date(year + 1, 8, 30); }
+    var msPerDay = 1000 * 60 * 60 * 24;
+    var diffDays = Math.ceil((deadline - today) / msPerDay);
+    var diasEl = document.getElementById('dias');
+    var capEl = document.getElementById('dias-cap');
+    var stampEl = document.getElementById('stamp-date');
+    if (diasEl) diasEl.textContent = diffDays;
+    if (capEl) {
+      capEl.textContent = 'días para el plazo del reporte ' + (deadline.getFullYear() - 1) + ' (' +
+        deadline.toLocaleDateString('es-CO', {day:'numeric', month:'long', year:'numeric'}) + ')';
+    }
+    if (stampEl) {
+      stampEl.textContent = today.toLocaleDateString('es-CO', {day:'numeric', month:'long', year:'numeric'});
+    }
+  } catch (e) { /* si falla el cálculo de fecha, el encabezado sigue siendo legible sin el contador */ }
+
+  document.querySelectorAll('[data-ruta]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var valor = el.getAttribute('data-ruta');
+      var radio = document.querySelector('input[name="urgencia"][value="' + valor + '"]');
+      if (radio) radio.checked = true;
+    });
+  });
+
+  var form = document.getElementById('lead-form');
+  var box = document.getElementById('confirm-box');
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  if (form) {
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var empresa = document.getElementById('empresa').value.trim();
+      var urgencia = document.querySelector('input[name="urgencia"]:checked');
+      var ruta = urgencia && urgencia.value === 'urgente' ? 'plazo urgente' : 'suscripción anual';
+
+      box.classList.remove('error');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Enviando…'; }
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response){
+        if (response.ok) {
+          box.innerHTML = '<strong>Recibido.</strong> Gracias' + (empresa ? ', ' + empresa : '') +
+            '. Registramos tu caso en la ruta de ' + ruta + ' y te contactaremos para el siguiente paso.';
+          box.classList.add('show');
+          form.reset();
+        } else {
+          box.innerHTML = '<strong>No se pudo enviar.</strong> Intenta de nuevo en un momento, o escríbenos directamente si el problema persiste.';
+          box.classList.add('show', 'error');
+        }
+      }).catch(function(){
+        box.innerHTML = '<strong>No se pudo enviar.</strong> Revisa tu conexión e intenta de nuevo.';
+        box.classList.add('show', 'error');
+      }).finally(function(){
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enviar y calificar mi caso'; }
+        box.setAttribute('tabindex', '-1');
+        box.focus();
+      });
+    });
+  }
+})();
+</script>
